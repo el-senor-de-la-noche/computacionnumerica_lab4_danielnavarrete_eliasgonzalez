@@ -56,6 +56,8 @@ Cada uno de los script imprime sus resultados por consola y escribe las tablas y
 
 ## 4. Herramientas de IA utilizadas
 
+- Claude(Anthropic): Se utilizó como apoyo para comprender y desarrollar los procedimientos de las preguntas 2 y 4.
 - Gemini (Google): Se utilizó como apoyo para revisar la redacción del informe, mejorar la claridad de algunas explicaciones y ordenar algunos comentarios del código.
+
 
 Las herramientas de IA se utilizaron como apoyo, mientras que los cálculos y resultados fueron revisados mediante la ejecución de los programas.

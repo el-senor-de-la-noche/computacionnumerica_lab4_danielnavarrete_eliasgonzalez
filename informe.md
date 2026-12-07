@@ -120,15 +120,162 @@ Diferencias: 0,0592 d ≈ 1,42 h en el instante y 113,3027 m³/s en el caudal (�
 
 **Interpolación o extrapolación:** ambos son **interpolación**, porque t\* queda dentro del rango de sus nodos ([0, 3] y [1, 3] respectivamente). El de grado 2 está más cerca del borde de su intervalo y usa menos información, por eso lo consideramos menos fiable.
 
-
+---
 
 ## Pregunta 3 — Tasas de variación
 
+### 3.1 P′(t) con diferencia central de 3 puntos, h = 3 h
+
+Fórmula: P′(t) ≈ [P(t+h) − P(t−h)] / (2h)
+
+| t [h] | P(t+h) [mm] | P(t−h) [mm] | P′(t) [mm/h] |
+|---|---|---|---|
+| 6 | 23,6 | 1,4 | 3,7000 |
+| 18 | 53,0 | 36,7 | 2,7167 |
+| 30 | 70,7 | 55,8 | 2,4833 |
+| 54 | 102,2 | 90,6 | 1,9333 |
+| 78 | 149,7 | 122,7 | 4,5000 |
+
+Ejemplo: P′(78) = (149,7 − 122,7)/(2·3) = 4,5000 mm/h.
+
+**Interpretación:** la lluvia fue más intensa en **t = 78 h (25 de junio, 06:00)** con 4,5000 mm/h, mientras que el resto del evento estuvo entre 1,9 y 3,7 mm/h.
+
+### 3.2 P′(78) con h = 1 h
+
+P′(78) ≈ [P(79) − P(77)]/(2·1) = (148,7 − 141,5)/2 = **3,6000 mm/h** (con h = 3 h: 4,5000 mm/h; diferencia 0,9000 mm/h).
+
+**Cuál representa mejor:** el de **h = 1 h**. El error de truncamiento de la fórmula central es O(h²) y depende de P‴, que aquí es grande porque la lluvia se concentra en ráfagas: entre 75 y 78 h cayeron 25,5 mm pero entre 78 y 81 h solo 1,5 mm, con h = 3 h el resultado promedia una ventana de 6 h (75–81 h) que incluye el momento más intenso y lo contamina; con h = 1 h la ventana es de 2 h y es más local. Contra: con pasos tan pequeños los datos se vuelven más sensibles al redondeo, pero aquí los datos tienen 1 decimal y 3,6000 vs 4,5000 mm/h es una diferencia real, no de redondeo.
+
+### 3.3 Intensidad máxima sobre Talca
+
+4,5000 mm/h = 0,0045 m/h; Superficie = 232 km² = 232·10⁶ m²
+
+Volumen por hora = 0,0045 m/h · 232.000.000 m² = **1.044.000 m³/h** (≈ 290 m³/s)
+
+**Interpretación:** en el momento más intenso caían unos 290 m³/s de agua sobre la comuna. Si se usara el valor de h = 1 h (3,6 mm/h) serían 835.200 m³/h.
+
+### 3.4 Q′(t) del río Maule, h = 1 día
+
+Fórmula: Q′(t) ≈ [Q(t+1) − Q(t−1)] / 2
+
+| t [días] | Fecha | Q(t+1) [m³/s] | Q(t−1) [m³/s] | Q′(t) [(m³/s)/día] |
+|---|---|---|---|---|
+| 1 | 23 jun | 5.481,77 | 1.072,99 | 2.204,3900 |
+| 2 | 24 jun | 5.210,95 | 3.442,50 | 884,2250 |
+| 3 | 25 jun | 3.530,83 | 5.481,77 | −975,4700 |
+| 4 | 26 jun | 2.414,46 | 5.210,95 | −1.398,2450 |
+| 5 | 27 jun | 1.980,53 | 3.530,83 | −775,1500 |
+| 6 | 28 jun | 1.658,59 | 2.414,46 | −377,9350 |
+| 7 | 29 jun | 1.457,81 | 1.980,53 | −261,3600 |
+
+- **Subió más rápido:** t = 1 (23 de junio), +2.204,3900 (m³/s)/día.
+- **Bajó más rápido:** t = 4 (26 de junio), −1.398,2450 (m³/s)/día.
+- **Cambio de signo:** entre t = 2 y t = 3 (24 → 25 de junio), de +884,2250 a −975,4700.
+
+**Relación con el peak de la Pregunta 2:** el máximo de Q ocurre donde Q′ = 0, y por tanto entre t = 2 y t = 3. Interpolando linealmente Q′ entre esos días, el cero queda en t ≈ 2 + 884,2250/(884,2250 + 975,4700) = 2,4755 d, muy cerca del t\* = 2,4419 d obtenido con el polinomio (≈ 0,8 h de diferencia). Las dos vías independientes coinciden en que el peak fue el 24 de junio.
+
+---
 
 ## Pregunta 4 — Volumen evacuado (Newton-Cotes por tramos)
 
+V = ∫₀¹² Q(t) dt, h = 1 día = 86.400 s, nodos Q₀,…,Q₁₂ de la Tabla 2. 1 Mm³ = 10⁶ m³.
+
+Sumas auxiliares: Q₀ + Q₁₂ = 2.561,35; ΣQ₁…Q₁₁ = 29.416,72; Σ impares (Q₁,Q₃,…,Q₁₁) = 15.589,57; Σ pares interiores (Q₂,…,Q₁₀) = 13.827,15 (todo en m³/s).
+
+### 4.1 Trapecio (12 tramos)
+V = h·[(Q₀ + Q₁₂)/2 + ΣQ₁…Q₁₁] = 86.400·[1.280,675 + 29.416,72] = 86.400·30.697,395 = 2,6523·10⁹ m³ = **2.652,2549 Mm³**
+
+### 4.2 Simpson 1/3 (6 bloques de 2 tramos)
+V = (h/3)·[Q₀ + Q₁₂ + 4·Σimpares + 2·Σpares] = 28.800·[2.561,35 + 4·15.589,57 + 2·13.827,15] = 28.800·92.573,93 = 2,6661·10⁹ m³ = **2.666,1292 Mm³**
+
+| Bloque | [0,2] | [2,4] | [4,6] | [6,8] | [8,10] | [10,12] |
+|---|---|---|---|---|---|---|
+| Aporte [Mm³] | 585,3531 | 859,8643 | 436,8730 | 290,0938 | 234,7724 | 259,1726 |
+
+### 4.3 Simpson 3/8 (4 bloques de 3 tramos)
+Cada bloque: (3h/8)·(Qₐ + 3Qₐ₊₁ + 3Qₐ₊₂ + Qₐ₊₃) con 3h/8 = 32.400 s. Ej. [0,3]: 32.400·(1.072,99 + 3·3.442,50 + 3·5.481,77 + 5.210,95) = 32.400·33.056,75 = 1.071,0387 Mm³.
+
+| Bloque | [0,3] | [3,6] | [6,9] | [9,12] |
+|---|---|---|---|---|
+| Aporte [Mm³] | 1.071,0387 | 810,8861 | 410,1574 | 374,1325 |
+
+V = **2.666,2148 Mm³**
+
+### 4.4 Newton-Cotes cerrada n = 4 (Boole, 3 bloques de 4 tramos)
+Cada bloque: (2h/45)·(7Qₐ + 32Qₐ₊₁ + 12Qₐ₊₂ + 32Qₐ₊₃ + 7Qₐ₊₄) con 2h/45 = 3.840 s. Ej. [0,4]: 3.840·(7·1.072,99 + 32·3.442,50 + 12·5.481,77 + 32·5.210,95 + 7·3.530,83) = 3.840·374.918,38 = 1.439,6866 Mm³.
+
+| Bloque | [0,4] | [4,8] | [8,12] |
+|---|---|---|---|
+| Aporte [Mm³] | 1.439,6866 | 725,8538 | 494,4228 |
+
+V = **2.659,9633 Mm³**
+
+### Resumen
+
+| Regla | Volumen [Mm³] | Dif. vs Simpson 1/3 |
+|---|---|---|
+| Trapecio | 2.652,2549 | −0,52 % |
+| Simpson 1/3 | 2.666,1292 | — |
+| Simpson 3/8 | 2.666,2148 | +0,003 % |
+| Newton-Cotes n = 4 | 2.659,9633 | −0,23 % |
+
+**Interpretación:** las cuatro reglas dan ≈ 2.650–2.666 Mm³ (diferencia máxima 0,5 %). El trapecio queda por debajo porque aproxima por rectas una curva cóncava en el peak.
+
+### 4.5 Exceso sobre el caudal base
+
+- V_base = 268,15 m³/s · 12 · 86.400 s = 278,0179 Mm³
+- Exceso = 2.666,1292 − 278,0179 = **2.388,1113 Mm³**
+- Capacidad de Colbún = 1.544 Mm³ → 2.388,1113 / 1.544 = **154,6704 %**
+
+**Interpretación:** el agua extra que llevó el Maule en 12 días equivale a ~1,5 veces el embalse Colbún lleno.
+
+---
 
 ## Pregunta 5 — Volúmenes llovidos y análisis crítico
 
+### 5.1 Volumen sobre Talca
+P(96) = 155,8 mm = 0,1558 m; Área = 232 km² = 2,32·10⁸ m²
+
+V = 0,1558 m · 232.000.000 m² = **36.145.600 m³** → 36.145.600 / 2.500 = **14.458,24 piscinas olímpicas**
+
+**Interpretación:** unas 14.458 piscinas olímpicas cayeron sobre la comuna en 4 días.
+
+### 5.2 Lluvia diaria (23 y 24 de junio)
+
+Lluvia del 23 = P(48) − P(24); lluvia del 24 = P(72) − P(48), con P(24) = 54,6 y P(72) = 114,8 mm.
+
+| P(48) usado | P(48) [mm] | 23-jun [mm] | 24-jun [mm] |
+|---|---|---|---|
+| Estimado (Preg. 1) | 82,9100 | 28,3100 | 31,8900 |
+| Real | 82,4000 | 27,8000 | 32,4000 |
+| Cambio (real − estimado) | −0,5100 | −0,5100 | +0,5100 |
+
+**Interpretación:** el error de P(48) pasa con signo contrario a cada día (lo que sobra a uno falta al otro) y se cancela en el total de 2 días (60,2000 mm en ambos casos).
+
+### 5.3 Teorema Fundamental del Cálculo
+
+Como i(t) = P′(t), el Teorema Fundamental dice ∫₀⁹⁶ i(t) dt = ∫₀⁹⁶ P′(t) dt = P(96) − P(0) = 155,8 − 0 = 155,8 mm. Numéricamente, la suma de i·Δt con las intensidades medias de cada tramo de 3 h también da 155,8000 mm (verificado en `p5_volumenes.py`).
+
+**Relación con P3 y P4:** en la Pregunta 3 derivamos (P → i = P′, Q → Q′); en la Pregunta 4 integramos (Q → V). Derivar e integrar son operaciones inversas: integrar la intensidad devuelve la lluvia acumulada, y el volumen del río es la acumulación del caudal, igual que P es la acumulación de i, además, el volumen de 5.1 (36,1 Mm³) es mucho menor que el que evacuó el Maule (≈ 2.666 Mm³) porque el río drena una cuenca mucho más grande que la comuna de Talca, y no solo recibe lluvia sino también deshielo y aportes de la cordillera.
+
+### 5.4 ¿Qué volumen de la Pregunta 4 es más confiable?
+
+Nos parece más confiable **Simpson 1/3 (2.666,1292 Mm³)**, es de orden O(h⁴) y el trapecio solo O(h²), y por eso subestima ~0,5 % en un hidrograma con un peak marcado. Simpson 3/8 (mismo orden) coincide con él a 0,003 %, lo que respalda el valor. Boole es teóricamente de mayor orden, pero necesita derivadas de orden 6 pequeñas, y el hidrograma sube de 268 a 5.482 m³/s en tres días, así que esa mejora no se cumple aquí (da −0,23 %), además la Tabla 2 son promedios diarios modelados, no mediciones instantáneas, por lo que la incertidumbre de los datos (≈ 0,5 % o más) es comparable a la diferencia entre reglas: no tiene sentido buscar más precisión que esa.
 
 ## Prompts utilizados
+
+Durante el desarrollo del laboratorio se utilizaron herramientas de inteligencia artificial como apoyo para comprender algunos procedimientos y revisar la redacción y organizar la documentación. En cuanto a la resolución de los ejercicios, se recurrió a estas herramientas únicamente en las Preguntas 2 y 4. Las demás preguntas fueron desarrolladas sin asistencia de IA.
+
+Las respuestas obtenidas fueron revisadas y contrastadas con los cálculos propios y la ejecución de los programas.
+
+| N.º | Pregunta e inciso | Herramienta y modelo | Prompt (textual o reconstruido) | Qué se usó de la respuesta | Cómo se verificó |
+|---|---|---|---|---|---|
+| 1 | Pregunta 1 | No se utilizó IA | — | — | — |
+| 2 | Pregunta 2 | Claude (Anthropic) | ¿como debo resolver la pregunta 2 utilizando los metodos de Vandermonde y Lagrange? explica el procedimiento para construir el polinomio, verificarlo y encontrar el peak de la crecida mediante su derivada, tambien ¿que resultados deberia esperar? | Se utilizó la explicación del procedimiento para construir el sistema de Vandermonde, verificar el polinomio mediante Lagrange y calcular el máximo a partir de la derivada. | Se evaluaron ambas expresiones en t = 2,5 para comprobar que coincidieran. También se revisaron las raíces de la derivada y la segunda derivada para identificar el máximo dentro del intervalo de los datos. |
+| 3 | Pregunta 3 | No se utilizó IA | — | — | — |
+| 4 | Pregunta 4 | Claude (Anthropic) | hola otra vez, ¿podrias explicarme esta seccion del trabajo, pregunta 4? no logro entender como desarrollarla, podrias realizar un paso a paso porfavor | Se utilizó la explicación paso a paso para comprender la aplicación de las reglas de integración numérica y el desarrollo de los cálculos. | Se revisaron las fórmulas y los resultados obtenidos mediante los scripts, comprobando las operaciones y las conversiones de unidades. |
+| 5 | Pregunta 5 | No se utilizó IA | — | — | — |
+| 6 | Revisión del informe y README | Gemini (Google) | Buenas, estoy haciendo un laboratorio de computacion numerica, podrias revisar la ortografia de los siguientes archivos porfavor, son el informe y el readme | Se utilizaron sugerencias para mejorar la ortografía, la redacción y la claridad de algunos apartados. | Se revisaron las sugerencias y se corrigieron los errores detectados, contrastando la información con los resultados obtenidos mediante los programas. |
+| 7 | Revisión de comentarios del código | Gemini (Google) | te enviare el código de mi trabajo, porfa, revisa los comentarios y comenta si hay que realizar algun cambio o si estos se llegan a comprender | Se utilizaron sugerencias para hacer los comentarios más claros y ordenados, manteniendo su relación con el funcionamiento del código. | Se revisaron los comentarios modificados y se comprobó que describieran correctamente las instrucciones del código. |
+
+
