@@ -1,6 +1,6 @@
 # Laboratorio 4 — Cálculo Numérico: sistema frontal de junio 2023 en el Maule
 
-- **Estudiantes:** Daniel Navarrete y Elias Gonzalez
+- **Estudiantes:** Daniel Navarrete y Elias González
 - **Sección:** 2
 - **Profesor:** Juan Cabezas Contardo
 
@@ -40,7 +40,7 @@ Requiere tener **Python 3.10 o superior**.
 ```bash
 # entorno virtual
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate       
 
 # dependencias
 pip install -r requirements.txt
@@ -56,6 +56,6 @@ Cada uno de los script imprime sus resultados por consola y escribe las tablas y
 
 ## 4. Herramientas de IA utilizadas
 
-- Gemini (Google): Se utilizó como apoyo para revisar la redacción del informe, mejorar la claridad de algunas explicaciones y ordenar ciertos comentarios del código.
+- Gemini (Google): Se utilizó como apoyo para revisar la redacción del informe, mejorar la claridad de algunas explicaciones y ordenar algunos comentarios del código.
 
 Las herramientas de IA se utilizaron como apoyo, mientras que los cálculos y resultados fueron revisados mediante la ejecución de los programas.
