@@ -16,10 +16,46 @@ Los métodos (diferencias divididas, Vandermonde, Lagrange, fórmulas de 3 punto
 
 ## 2. Estructura del repositorio
 
-
-
+```
+computacionnumerica_lab4_NOMBRE/
+├── README.md
+├── informe.md              # respuestas por pregunta + Prompts utilizados
+├── requirements.txt
+├── .gitignore
+├── data/
+│   ├── lluvia_talca.csv
+│   └── caudal_maule.csv
+├── src/
+│   ├── p1_newton.py
+│   ├── p2_vandermonde_lagrange.py
+│   ├── p3_derivacion.py
+│   ├── p4_integracion.py
+│   └── p5_volumenes.py
+└── results/                # tablas (.md/.csv) y gráficos (.png) generados
+```
 
 ## 3. Cómo ejecutar
+Requiere tener **Python 3.10 o superior**.
 
+```bash
+# entorno virtual
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# dependencias
+pip install -r requirements.txt
+
+# un comando por pregunta (desde la raíz del repositorio)
+python src/p1_newton.py
+python src/p2_vandermonde_lagrange.py
+python src/p3_derivacion.py
+python src/p4_integracion.py
+python src/p5_volumenes.py
+```
+Cada uno de los script imprime sus resultados por consola y escribe las tablas y gráficos en `results/`.
 
 ## 4. Herramientas de IA utilizadas
+
+- Gemini (Google): Se utilizó como apoyo para revisar la redacción del informe, mejorar la claridad de algunas explicaciones y ordenar ciertos comentarios del código.
+
+Las herramientas de IA se utilizaron como apoyo, mientras que los cálculos y resultados fueron revisados mediante la ejecución de los programas.
