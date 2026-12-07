@@ -1,0 +1,14 @@
+serie,t,derivada,unidad
+P_prima_h3,6,3.7000,mm/h
+P_prima_h3,18,2.7167,mm/h
+P_prima_h3,30,2.4833,mm/h
+P_prima_h3,54,1.9333,mm/h
+P_prima_h3,78,4.5000,mm/h
+P_prima_h1,78,3.6000,mm/h
+Q_prima,1,2204.3900,(m3/s)/dia
+Q_prima,2,884.2250,(m3/s)/dia
+Q_prima,3,-975.4700,(m3/s)/dia
+Q_prima,4,-1398.2450,(m3/s)/dia
+Q_prima,5,-775.1500,(m3/s)/dia
+Q_prima,6,-377.9350,(m3/s)/dia
+Q_prima,7,-261.3600,(m3/s)/dia
